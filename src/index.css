@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Official LA'BELLE Boutique Light Palette */
+  --lb-bg: #faf8fc;
+  --lb-surface: #ffffff;
+  --lb-surface-alt: #f5eff9;
+  --lb-surface-soft: #e9ddf2;
+  --lb-surface-track: #f1e9f7;
+  --lb-border: #e9ddf2;
+  --lb-border-subtle: #f3ebf8;
+  --lb-border-strong: #d8c7e7;
+  --lb-text: #39343d;
+  --lb-text-secondary: #5c5463;
+  --lb-text-muted: #817a86;
+  --lb-accent: #9874b8;
+  --lb-accent-hover: #7f5a9f;
+  --lb-accent-text: #6e4c8c;
+  --lb-accent-kicker: #7e5aa0;
+  --lb-champagne: #d8c2a0;
+  --lb-champagne-soft: #f6efe4;
+  --lb-logo-scale: 1;
+  --lb-scroll-thumb: #dfd3ea;
+  --lb-scroll-hover: #c3afd7;
+  --surface-card: var(--lb-surface);
+  --surface-soft: var(--lb-surface-alt);
+  --ink-main: var(--lb-text);
+  --ink-muted: var(--lb-text-muted);
+}
+
+.dark {
+  /* Dark Theme — Noite Lavanda (harmonious deep plum-obsidian + champagne detail) */
+  --lb-bg: #110d17;
+  --lb-surface: #191324;
+  --lb-surface-alt: #211930;
+  --lb-surface-soft: #2a203d;
+  --lb-surface-track: #231a33;
+  --lb-border: #302544;
+  --lb-border-subtle: #281e3a;
+  --lb-border-strong: #493866;
+  --lb-text: #f5f1fa;
+  --lb-text-secondary: #c8bddb;
+  --lb-text-muted: #9b8cb5;
+  --lb-accent: #9874b8;
+  --lb-accent-hover: #ac88cc;
+  --lb-accent-text: #dfcbf2;
+  --lb-accent-kicker: #d2b6eb;
+  --lb-champagne: #d8c2a0;
+  --lb-champagne-soft: #312730;
+  --lb-scroll-thumb: #3c2e56;
+  --lb-scroll-hover: #58437d;
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-lilac-50: #f5eff9;
+  --color-lilac-100: #e9ddf2;
+  --color-lilac-200: #d8c7e7;
+  --color-lilac-300: #c3a6dc;
+  --color-lilac-400: #ad8bcb;
+  --color-lilac-500: #9874b8;
+  --color-lilac-600: #7f5a9f;
+  --color-lilac-700: #6e4c8c;
+  --color-lilac-800: #513669;
+  --color-lilac-900: #39343d;
+
+  /* Centralized LA'BELLE Design System Semantic Tokens */
+  --color-canvas: var(--lb-bg);
+  --color-surface: var(--lb-surface);
+  --color-surface-alt: var(--lb-surface-alt);
+  --color-surface-soft: var(--lb-surface-soft);
+  --color-surface-track: var(--lb-surface-track);
+  --color-line: var(--lb-border);
+  --color-line-subtle: var(--lb-border-subtle);
+  --color-line-strong: var(--lb-border-strong);
+  --color-ink: var(--lb-text);
+  --color-ink-secondary: var(--lb-text-secondary);
+  --color-ink-muted: var(--lb-text-muted);
+  --color-brand: var(--lb-accent);
+  --color-brand-hover: var(--lb-accent-hover);
+  --color-brand-ink: var(--lb-accent-text);
+  --color-brand-kicker: var(--lb-accent-kicker);
+  --color-champagne: var(--lb-champagne);
+  --color-champagne-soft: var(--lb-champagne-soft);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--lb-text);
+    background-color: var(--lb-bg);
+    scroll-behavior: smooth;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]),
+  select,
+  textarea {
+    background-color: var(--lb-surface);
+    color: var(--lb-text);
+    border-color: var(--lb-border-strong);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--lb-text-muted);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--lb-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Boutique refined micro-animations (compositor-only: transform & opacity) */
+@keyframes labelleFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes labelleHeroDrift {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.028);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-boutique-rise {
+  animation: labelleFadeRise 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-drift {
+  animation: labelleHeroDrift 18s ease-in-out infinite;
+}
+
+.champagne-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--lb-champagne) 50%,
+    transparent 100%
+  );
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-boutique-rise,
+  .animate-hero-drift {
+    animation: none !important;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lb-scroll-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lb-scroll-hover);
+}

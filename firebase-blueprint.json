@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account in LA'BELLE platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public brand identity, social links, catalog cover, and LGPD/AI settings.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 120 },
+        "slogan": { "type": "string", "maxLength": 160 },
+        "aboutText": { "type": "string", "maxLength": 1000 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "coverImageUrl": { "type": "string", "maxLength": 500 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "businessHours": { "type": "string", "maxLength": 160 },
+        "paymentMethods": { "type": "string", "maxLength": 300 },
+        "defaultProductionTime": { "type": "string", "maxLength": 100 },
+        "freeModeOnly": { "type": "boolean" },
+        "allowPaidWithConfirm": { "type": "boolean" },
+        "dailyAiLimit": { "type": "number" },
+        "monthlyAiLimit": { "type": "number" },
+        "lgpdRetentionDays": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "slogan", "freeModeOnly", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category for LA'BELLE catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "order", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with pricing, images, and availability.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "slug": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "images": { "type": "array" },
+        "available": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isLaunch": { "type": "boolean" },
+        "productionTime": { "type": "string", "maxLength": 100 },
+        "additionalInfo": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "category", "description", "price", "available", "active", "featured", "productionTime", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Private customer record (PII protected, admin only).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "interests": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "consentLgpd": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with workflow status and items.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 140 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "productIds": { "type": "array" },
+        "itemsSummary": { "type": "string", "maxLength": 1000 },
+        "totalValue": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Novo", "Em negociação", "Aguardando pagamento", "Em produção", "Pronto", "Entregue", "Cancelado"]
+        },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "itemsSummary", "totalValue", "status", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Marketing campaign with theme, copy, and linked products.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "theme": { "type": "string", "maxLength": 80 },
+        "copyText": { "type": "string", "maxLength": 3000 },
+        "whatsappMessage": { "type": "string", "maxLength": 2000 },
+        "instagramCaption": { "type": "string", "maxLength": 2200 },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "productIds": { "type": "array" },
+        "providerUsed": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Rascunho", "Ativa", "Encerrada"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "theme", "copyText", "status", "createdAt", "updatedAt"]
+    },
+    "ArtAsset": {
+      "title": "ArtAsset",
+      "description": "Saved creative studio art with version metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "format": { "type": "string", "maxLength": 60 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "style": { "type": "string", "maxLength": 60 },
+        "aiModel": { "type": "string", "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "caption": { "type": "string", "maxLength": 2200 },
+        "canvasStateJson": { "type": "string", "maxLength": 40000 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "format", "platform", "aiModel", "imageUrl", "version", "createdAt", "updatedAt"]
+    },
+    "WhatsAppConversation": {
+      "title": "WhatsAppConversation",
+      "description": "WhatsApp Business customer conversation thread.",
+      "type": "object",
+      "properties": {
+        "contactName": { "type": "string", "maxLength": 140 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "lastMessage": { "type": "string", "maxLength": 1000 },
+        "unreadCount": { "type": "number" },
+        "archived": { "type": "boolean" },
+        "windowOpen": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactName", "contactPhone", "lastMessage", "unreadCount", "archived", "createdAt", "updatedAt"]
+    },
+    "WhatsAppMessage": {
+      "title": "WhatsAppMessage",
+      "description": "Individual WhatsApp message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "direction": { "type": "string", "enum": ["inbound", "outbound"] },
+        "text": { "type": "string", "maxLength": 4000 },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "mediaType": { "type": "string", "maxLength": 40 },
+        "aiAssisted": { "type": "boolean" },
+        "deliveryStatus": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["direction", "text", "createdAt"]
+    },
+    "QuickReply": {
+      "title": "QuickReply",
+      "description": "Reusable WhatsApp quick reply template.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "body", "createdAt", "updatedAt"]
+    },
+    "AiUsageLog": {
+      "title": "AiUsageLog",
+      "description": "AI Gateway request log for cost and quota monitoring.",
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "maxLength": 60 },
+        "model": { "type": "string", "maxLength": 100 },
+        "tier": { "type": "string", "enum": ["gratuito", "premium", "local"] },
+        "taskType": { "type": "string", "maxLength": 80 },
+        "estimatedCostUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["sucesso", "bloqueado", "erro"] },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["provider", "model", "tier", "taskType", "estimatedCostUsd", "status", "createdAt"]
+    },
+    "AiChatSession": {
+      "title": "AiChatSession",
+      "description": "Internal AI chat session with catalog context.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "providerMode": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "providerMode", "createdAt", "updatedAt"]
+    },
+    "AiChatMessage": {
+      "title": "AiChatMessage",
+      "description": "Message inside an internal AI chat session.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "maxLength": 12000 },
+        "providerUsed": { "type": "string", "maxLength": 80 },
+        "modelUsed": { "type": "string", "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "text", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit trail of admin operations and system updates.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 120 },
+        "module": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 600 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "module", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Admin accounts." },
+    "/storeSettings/{docId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Public storefront and admin settings." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Catalog categories." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Catalog products." },
+    "/customers/{customerId}": { "schema": { "$ref": "#/entities/Customer" }, "description": "Private customer PII." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders." },
+    "/campaigns/{campaignId}": { "schema": { "$ref": "#/entities/Campaign" }, "description": "Marketing campaigns." },
+    "/arts/{artId}": { "schema": { "$ref": "#/entities/ArtAsset" }, "description": "Creative studio arts." },
+    "/whatsappConversations/{convId}": { "schema": { "$ref": "#/entities/WhatsAppConversation" }, "description": "WhatsApp inbox conversations." },
+    "/whatsappConversations/{convId}/messages/{msgId}": { "schema": { "$ref": "#/entities/WhatsAppMessage" }, "description": "Messages in a WhatsApp thread." },
+    "/quickReplies/{replyId}": { "schema": { "$ref": "#/entities/QuickReply" }, "description": "WhatsApp quick reply templates." },
+    "/aiUsageLogs/{logId}": { "schema": { "$ref": "#/entities/AiUsageLog" }, "description": "AI usage & quota telemetry." },
+    "/aiChatSessions/{sessionId}": { "schema": { "$ref": "#/entities/AiChatSession" }, "description": "Internal AI chat sessions." },
+    "/aiChatSessions/{sessionId}/messages/{msgId}": { "schema": { "$ref": "#/entities/AiChatMessage" }, "description": "Messages inside AI chat sessions." },
+    "/activityLogs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Admin audit trail." }
+  }
+}

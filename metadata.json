@@ -1,0 +1,6 @@
+{
+  "name": "Catálogo Digital LA’BELLE Arte & Personalizados",
+  "description": "Plataforma integrada da LA’BELLE Arte & Personalizados com catálogo digital público, gestão de produtos, Central de IAs multimodelos com prioridade gratuita, Estúdio Criativo, atendimento WhatsApp Business, clientes, pedidos e campanhas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
